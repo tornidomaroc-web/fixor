@@ -1,0 +1,32 @@
+id	source	repo	outcome	first_failed_rule_or_class	fix_ref	fix_sha	vuln_sha	defect_files	cross_file_judgment
+GHSL-2026-229/CVE-2026-92261	S3	ipdxco/unified-github-workflows	ADMIT	TI	commit 9f5f9a1	9f5f9a1d74ef7b0b2b843545aa8a2c675fe52eb1	e08e90c46d931f457e5d8e292ffa988c0c0b5b70	.github/workflows/release-check.yml;.github/workflows/releaser.yml	yes (reusable workflow called from caller template; output->later step)
+GHSL-2026-207	S3	kptdev/kpt	ADMIT	TI	PR 4780	acd48237f61f847634cb0334a66949885bb6f31d	b61726feb2cf4cdc64ee9df1b813047edaa26ef4	.github/workflows/sonarcloud.yml	no (single workflow_run file; trigger chain from CI workflow)
+GHSL-2026-208	S3	kptdev/kpt	R8	one-per-repo (tie 2026-10-22, lower id 207 kept)	PR 4780	-	-	-	-
+GHSL-2026-226	S3	marimo-team/marimo	ADMIT	DT (TOCTOU, issue_comment)	PR 10765 (deletes file)	296e39a64a1aa8bf7ba8674fa890caa36ccf61a4	0cfb49e927903ca284e14e57d110565e8d53bde3	.github/workflows/marimo-bot.yml	yes (local action + publish-npm.yml)
+GHSL-2026-225	S3	actions/attest	ADMIT	DT (workflow_run artifact poisoning)	PR 488	df58aac46d81704f082eb59b10ad9eb894077126	60c80190bb1a4fb35e5724ede753db5656412b68	.github/workflows/commit-dist.yml;.github/workflows/rebuild-dist.yml	yes (producer->consumer artifact)
+GHSL-2026-204	S3	spiffe/spire	ADMIT	DT (workflow_run artifact poisoning)	PR 7268	0e39414b9c76cf9ab302d7f9ecc4fbfaca8d70c9	75475bebd52fbd0448e679d319c40fdb9c046d4e	.github/workflows/assign_reviewer_review_apply.yaml	yes (producer->consumer artifact)
+GHSL-2026-191	S3	mongodb-js/kerberos	ADMIT	DT (TOCTOU checkout of PR ref)	PR 351	19be859c072333c082668b4c5173030294cfcb45	5e993705ff3c2708391c2586bf8eee899d39874a	.github/workflows/release_notes.yml	no
+GHSL-2026-190	S3	mongodb-js/mongodb-connection-string-url	ADMIT	DT (TOCTOU)	PR 141	a826c3b0506f50c445dc218d58e454f450718fcb	7f18de1ffa20cc84a9fc0520dc75a7cbe4805d35	.github/workflows/release_notes.yml	yes (checkout-relative local action)
+GHSL-2026-167	S3	mongodb/js-bson	ADMIT	DT (TOCTOU)	PR 929	d3f563e389bc0b97aa6bd87065e32fb0774304a2	f35af5c96270f9f9e6d69d34e351353b11d56fd7	.github/workflows/release_notes.yml	yes (local setup action)
+GHSL-2026-166	S3	mongodb/node-mongodb-native	ADMIT	DT (TOCTOU)	PR 5043	dba1544add5b757532d853bad9389369563359c8	de31f12d03f7d7263c59935941a81c7afa52df3f	.github/workflows/release_notes.yml	yes (local setup action)
+GHSL-2026-203/CVE-2026-84973	S3	jupyterlab/maintainer-tools	ADMIT	DT (same-second TOCTOU inside composite action)	commit 6a2505f	6a2505f32b2605bd1c22260f48c78efea37b602e	1139fd4ebe0dff50be32fa160d445d5fb80ee4d6	.github/actions/update-snapshots-checkout/action.yml	yes (action consumed by jupyter/notebook workflow)
+GHSL-2026-199	S3	DataDog/trivy	ADMIT-R6b	DT (pull_request_target runs PR local action)	none (workflow deleted)	-	7acb5f6f095a11cb9911af5a0bc03aecc7c88f8f	.github/workflows/apidiff.yaml	yes (PR-controlled local composite action)
+GHSL-2025-080	S3	nf-core/tools	R6'	fix PR 3744 merge has 2 parents (and merged 2026-03-05, R7)	PR 3744	-	-	-	-
+GHSL-2025-078	S3	nf-core/tools	R6'	same fix PR 3744	PR 3744	-	-	-	-
+GHSA-cff3-3j89-wwm4/CVE-2026-136881	S2	eclipse-apoapsis/actions	ADMIT	TI (server response via expression in composite action)	PR 48	03efc4c4d01629acf27a046016c1ca3fd78719e5	86944e35bd6e56bb1ba8582181d5dae88dfca7b1	setup-osc/action.yml	no
+GHSA-4866-qgph-qjmx	S2	nrfconnect/ncs-zigbee	R7	fix PR 76 merged 2026-01-20	PR 76	-	-	-	-
+GHSA-vh2r-m6q8-8hp3	S2	chainguard-dev/edu	R6'	fix touches >10 workflow/action files (also merged 2026-06-26, R7)	PR 3471	-	-	-	-
+GHSA-hv2p-r28v-79q5	S2	calcom/cal.diy	R3	cal.com named in Fixor tracked tree	-	-	-	-	-
+GHSA-225h-ggv2-jwmr	S2	ToolJet/ToolJet	R6'	no commit/PR/blob-permalink reference (TI class; ToolJet also named in tree, R3)	-	-	-	-	-
+GHSA-9chj-cp8j-3c5f	S2	wazuh/wazuh	R6'	no commit/PR/blob-permalink reference (TI class)	-	-	-	-	-
+GHSA-ghh4,c4pp,84f3,mv6f,p3f5 (Junie x5)	S2	-	R1	no github repo reference (also action runtime)	-	-	-	-	-
+GHSA-6w7q-9vx7-v552	S2	-	R1	no github repo reference	-	-	-	-	-
+GHSA-62h3-gr7x-5ww9	S2	flowintel/flowintel	R5'	checkout credential persistence (not one of four)	-	-	-	-	-
+GHSA-cg8m-r9f2-5wm2	S2	psf/black	R5'	action runtime: unvalidated version install	-	-	-	-	-
+GHSA-2255-3477-vp73	S2	google-github-actions/run-gemini-cli	R5'	CLI runtime .env override	-	-	-	-	-
+GHSA-7f69-cxp9-gxx9	S2	cloudflare/pages-action	R5'	action runtime src/index.ts	-	-	-	-	-
+GHSA-x9q2-x5p7-v69h	S2	renovatebot/renovate	R5'	dependency-age policy, not a workflow defect	-	-	-	-	-
+S2 other 76 sieve hits	S2	various	R5'	web/HTTP cache poisoning, request smuggling, app runtime bugs, compose-lint runtime, gitea server	-	-	-	-	-
+S1 GHSA-xcf7,rm8w,whr6,88f4,jf3h,6f4g,6wcv	S1	tmatens/compose-lint	R5'	action runtime (Python) output/symlink handling	-	-	-	-	-
+S1 GHSA-5xjx-3w67-w9x9	S1	pypa/gh-action-pypi-publish	R5'	CA revocation	-	-	-	-	-
+S1 GHSA-2qvg-qr73-mqxp	S1	wktk/conflibot	R5'	action runtime JS shell string	-	-	-	-	-

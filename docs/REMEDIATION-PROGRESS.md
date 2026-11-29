@@ -2427,6 +2427,7 @@ moves and it moves in one place. Nothing dated is rewritten to match this table.
 | #272 | FROM the merged branch | **RED** | gh 2.91.0, git 2.53.0.windows.2, Windows |
 | #273 | FROM the merged branch | **RED** | gh 2.91.0, git 2.53.0.windows.2, Windows |
 | #274 | FROM the merged branch | **RED** | gh 2.91.0, git 2.53.0.windows.2, Windows |
+| #275 | FROM the merged branch | **RED** | gh 2.91.0, git 2.53.0.windows.2, Windows |
 
 **ROWS #239 TO #244 WERE MISSING FROM THIS TABLE UNTIL 2026-09-25**, although the dated totals
 under "#242 (2026-09-24)" (30 rows) and "#244 (2026-09-24)" (32 rows) counted them: they had been
@@ -2698,6 +2699,7 @@ The tool versions on the machine that ran these merges read gh 2.91.0 and git 2.
 | #272 | `0f63029` | 2026-10-05 00:54:37 | `feat/route-map-m1-2026-10-05` (reflog: last move 2026-10-05 00:38:38) | `f6612773`, captured before | 404 on first read after the merge, 00:54:47 | `feat/route-map-m1-2026-10-05` at `27dc154` |
 | #273 | `4e1182e` | 2026-10-05 01:33:55 | `docs/route-map-objections-2026-10-05` (reflog: last move 2026-10-05 01:20:06) | `6a05a9e0`, captured before | 404 on first read after the merge, 01:34:03 | `docs/route-map-objections-2026-10-05` at `a60354e` |
 | #274 | `ec40a71` | 2026-10-05 02:44:58 | `docs/judgment-eval-2026-10-05` (reflog: last move 2026-10-05 02:03:54) | `c0a9c505`, captured before by the merging session; recomputed by the filing entry from the PR head `07523fe`, equal | 404 on first read after the merge, 02:45:07 (merging session); absent on `git ls-remote` when filed, 2026-11-02 | `docs/judgment-eval-2026-10-05` at `07523fe` |
+| #275 | `31237e4` | 2026-11-02 15:40:23 | `chore/ignore-evaluations-and-274-rows` (reflog: last move 2026-11-02 15:24:33) | `ebdbe4f2`, NOT captured before by any record the filing entry could read; recomputed when filed from the PR head `fa713da` and from `31237e4`, equal | absent on `git ls-remote` when filed, 2026-11-29; no post-merge read recorded | `chore/ignore-evaluations-and-274-rows` at `fa713da` |
 
 **ASSERTION 2 IS TAUTOLOGICAL UNDER THE CURRENT PROTECTION CONFIGURATION ON EVERY ROW**, for the
 reason recorded under "THE STRONG ASSERTION IS TAUTOLOGICAL" below: `strict: true` forces the branch
@@ -3129,6 +3131,24 @@ on `git ls-remote` when filed. gh 2.91.0, git 2.53.0.windows.2. **Totals as a ne
 (2026-11-02), counted from the register table:** the arm invoked FROM the merged branch reads 50
 observations, 2 green and 48 red; the THIRD-branch arm is unchanged at 6, all RED; the register
 carries 62 rows, 60 RED. No cause is named. **The merge of this entry will owe the next row.**
+
+**#275 (merged 2026-11-02; filed 2026-11-29).** Filed twenty-seven days late, from GitHub and the
+local reflog read when filed; no read-back notes from the merging session were available to the
+filing entry, and the late filing is not rewritten as if timely. #275 was merged by squash at
+15:40:23Z by the owner's account; the flags the command carried are not recorded. HEAD was on
+`chore/ignore-evaluations-and-274-rows`, the merged branch itself: the reflog's last HEAD move before
+the merge is 2026-11-02 15:24:33 (the filing commit), and the next move is this entry's own branch
+creation on 2026-11-29. That is the arm invoked FROM the merged branch. **RED**: the local ref
+`chore/ignore-evaluations-and-274-rows` survived at `fa713da` and still stood there when filed.
+Assertion 2 is weaker on this row than on #274's: no pre-merge capture of the tree is on record;
+`ebdbe4f2` was recomputed from `fa713da` and `31237e4` when filed, equal. The squash `31237e4` has the
+single parent `ec40a71`. The head ref is absent on `git ls-remote` when filed; no post-merge 404 read
+is on record. gh 2.91.0, git 2.53.0.windows.2. **Totals as a new dated record (2026-11-29), counted
+from the register table:** the arm invoked FROM the merged branch reads 51 observations, 2 green and
+49 red; the THIRD-branch arm is unchanged at 6, all RED; the register carries 63 rows, 61 RED. No
+cause is named. **#276 (`b65e339`, merged 2026-11-04 03:56:13Z) also owes its rows.** This machine's
+reflog has no trace of its branch `docs/readme-status-matches-facts`, so its client-side arm cannot be
+observed from here and is not filed by this entry. **The merge of this entry will owe the next row.**
 
 **COUNT UPDATE 2026-08-15 (merge of #172, squash `e400e3b7`): two rows appended to the register
 above, #174 and #172. This entry does not restate the count — the register carries it.**
@@ -3910,6 +3930,22 @@ nothing further is proposed. **No identifier is created and nothing is filed as 
   | PR | squash | Railway `amusing-trust / production` | Vercel Production | GitHub Pages |
   |---|---|---|---|---|
   | #274 | `ec40a71` | 2026-10-05 02:45:17 | 02:45:36 | not triggered |
+
+  **#275 (added 2026-11-29).** CI (run 41473896402, both Node jobs, `head=31237e4`) and the
+  `secrets` workflow (run 41473896365) concluded success on the merge commit; the CI log carries
+  twenty-four `witness: PASS.` lines, two `PASS: proxy-judge rehearsal`, two `PASS: forced-routing
+  rehearsal`, two `PASS: agentic-review rehearsal` and two `PASS: route-map rehearsal` lines and zero
+  `[FAIL]` lines. The Railway and Vercel times are the `success` statuses of their GitHub deployments
+  for `31237e4` (ids 7496367402 and 7496380941), posted by `railway-app[bot]` and `vercel[bot]`; no
+  Railway CLI or dashboard was read. The Railway deployment went `inactive` at 2026-11-04 03:57:37,
+  replaced by #276's. **No health read was made when filed**: the backend health payload reports an
+  `anthropic` field, and this entry was made under a no-model-call rule, so it did not call an
+  endpoint whose behaviour toward the model provider it had not read. Not observed: anything in
+  production, because #275 changed `.gitignore` and the tracker only.
+
+  | PR | squash | Railway `amusing-trust / production` | Vercel Production | GitHub Pages |
+  |---|---|---|---|---|
+  | #275 | `31237e4` | 2026-11-02 15:42:01 | 15:41:02 | not triggered |
 
   **LIVE AT $0 FOR #249, #250 AND #251 TOGETHER (2026-09-25, read by this entry).** Empty commit
   `4417fa0` (built with `git commit-tree` on the parent's tree `08b866fe`; zero files) was pushed as
@@ -6419,6 +6455,19 @@ because that widening is on the READING side and this argument turns on the RUNN
   detector, no batch 2 of the third held-out set, no Gate B, no new judge or proxy arm. If that
   branch is ever to be more than an archive, it needs a pre-registration here first and a fresh
   held-out set it has not seen; the three projects it was tuned against are burned for it.
+
+  **2026-11-29: ZIZMOR PRECISION LAYER, FREE GATE: NO-GO AT $0. THE STOP STANDS.** On the owner's
+  command, a zero-spend gate asked whether a sealed draw of post-cutoff GitHub Actions advisories
+  holds at least 20 cases that pinned zizmor 1.33.1 flags on the vulnerable version, the condition
+  for writing a paid pre-registration. Method sealed before the first query (sha256 `49c21d17...9ec10`),
+  draw sealed before any zizmor run (`c8398972...9070`); both files and the record are in
+  `docs/measurements/zizmor-free-gate-2026-11-29/`. 12 cases admitted (11 GitHub Security Lab, 1
+  global advisory, 0 from the Actions ecosystem feed); 9 of 12 FLAGGED under the primary rule, 5 of
+  them by the trigger line alone, 4 of 12 strict. Bar 20: **NO-GO**, accepted by the owner. Zero model
+  calls. The record carries five objections (supply, trigger-only hits, a matching-rule flaw that
+  cannot change the ruling, an unpinnable-advisory blind spot, no in-scope audit for an untrusted
+  checkout) and the four conditions under which this direction may be reopened. **Do not rerun it
+  without them.** A free gate does not lift the stop; nothing frozen above is unfrozen.
 
   **RUN ARTIFACTS REDUCED, 2026-10-02 (owner's decision, PR #263): no model reasoning and no quoted
   third-party code in committed run files under `docs/`.** The pre-merge audit of #263 found that
